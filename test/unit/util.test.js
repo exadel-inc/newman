@@ -1,4 +1,5 @@
 const sdk = require('postman-collection'),
+    nock = require('nock'),
     expect = require('chai').expect,
 
     util = require('../../lib/util');
@@ -92,6 +93,26 @@ describe('utility helpers', function () {
 
         it('should correctly beautify given timeings object', function () {
             expect(util.beautifyTime(timings)).to.eql(beautifiedTimings);
+        });
+    });
+
+    describe('fetchJson', function () {
+        afterEach(function () {
+            nock.cleanAll();
+        });
+
+        it('should report the status code when a non-200 response is not JSON', function (done) {
+            nock('https://example.com')
+                .get('/collection.json')
+                .reply(502, '<html><head><title>502 Bad Gateway</title></head></html>',
+                    { 'Content-Type': 'text/html' });
+
+            util.fetchJson('collection', 'https://example.com/collection.json', function (err) {
+                expect(err).to.be.an('error');
+                expect(err.name).to.equal('ResourceFetchError');
+                expect(err.message).to.equal('Error fetching resource, the provided URL returned status code: 502');
+                done();
+            });
         });
     });
 });
