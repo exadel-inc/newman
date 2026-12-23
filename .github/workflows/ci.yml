@@ -40,9 +40,25 @@ jobs:
             - name: Install
               run: npm ci
 
-            # Runs lint, system, unit, integration, CLI and library tests.
-            - name: Run tests
-              run: npm run test
+            - name: Run lint, system and unit tests
+              run: |
+                  npm run test-lint
+                  npm run test-system
+                  npm run test-unit
+
+            # These suites send real requests to an external echo service,
+            # which now and then answers with a status other than 200. A
+            # genuine failure fails every attempt.
+            - name: Run integration, CLI and library tests
+              shell: bash
+              run: |
+                  for suite in test-integration test-cli test-library; do
+                      for attempt in 1 2 3; do
+                          npm run "$suite" && continue 2
+                          echo "::warning::$suite failed (attempt $attempt of 3)"
+                      done
+                      exit 1
+                  done
 
     gate:
         name: CI result
