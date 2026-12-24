@@ -61,6 +61,17 @@ describe('options', function () {
             });
         });
 
+        it('should not use variables exported with enabled: false', function (done) {
+            options({
+                environment: { values: [{ key: 'off', value: 'x', enabled: false }, { key: 'on', value: 'y' }] }
+            }, function (err, result) {
+                expect(err).to.be.null;
+                expect(result.environment.get('off')).to.be.undefined;
+                expect(result.environment.get('on')).to.equal('y');
+                done();
+            });
+        });
+
         it('should apply directly specified global variables to globals list', function (done) {
             options({
                 globalVar: [{ key: 'test', value: 'data' }]
