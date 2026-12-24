@@ -225,6 +225,11 @@ For more details on [Reporters](#reporters) and writing your own [External Repor
 - `--verbose`<br />
   Show detailed information of collection run and each request sent.
 
+- `--log-responses <value>`<br />
+  Specify for which requests the CLI reporter logs the response: `all` (default), `failed` (only requests whose
+  tests or scripts failed, logged once the request finishes) or `none`. To hide `console` logs from collection scripts
+  while keeping Newman's own output, use `--reporter-cli-no-console`.
+
 ### SSL
 
 #### Client Certificates
@@ -302,6 +307,7 @@ return of the `newman.run` function is a run instance, which emits run events th
 | options.reporters         | Specify one reporter name as `string` or provide more than one reporter name as an `array`.<br /><br />Available reporters: `cli`, `json`, `junit`, `progress` and `emojitrain`.<br /><br />_Optional_<br />Type: `string\|array` |
 | options.reporter          | Specify options for the reporter(s) declared in `options.reporters`. <br /> e.g. `reporter : { junit : { export : './xmlResults.xml' } }` <br /> e.g. `reporter : { html : { export : './htmlResults.html', template: './customTemplate.hbs' } }` <br /><br />_Optional_<br />Type: `object` |
 | options.color             | Enable or Disable colored CLI output.<br/><br/>Available options: `on`, `off` and `auto`<br /><br />_Optional_<br />Type: `string`, Default value: `auto` |
+| options.logResponses      | Specify for which requests the CLI reporter logs the response.<br/><br/>Available options: `all`, `failed` and `none`<br /><br />_Optional_<br />Type: `string`, Default value: `all` |
 | options.sslClientCert     | The path to the public client certificate file.<br /><br />_Optional_<br />Type: `string` |
 | options.sslClientKey      | The path to the private client key file.<br /><br />_Optional_<br />Type: `string` |
 | options.sslClientPassphrase | The secret client key passphrase.<br /><br />_Optional_<br />Type: `string` |
