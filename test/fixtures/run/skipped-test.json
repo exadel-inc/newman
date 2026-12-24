@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Example Collection with a skipped test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [{
+    "name": "A request with a skipped test",
+    "event": [{
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('passing test', function () { pm.response.to.have.status(200); });",
+          "pm.test.skip('skipped test', function () { pm.expect(true).to.be.false; });"
+        ]
+      }
+    }],
+    "request": {
+      "url": "https://postman-echo.com/get",
+      "method": "GET"
+    }
+  }]
+}

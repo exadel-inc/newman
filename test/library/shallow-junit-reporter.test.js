@@ -149,6 +149,31 @@ describe('JUnit reporter', function () {
         });
     });
 
+    it('should mark skipped tests with a skipped element in the JUnit report', function (done) {
+        newman.run({
+            collection: 'test/fixtures/run/skipped-test.json',
+            reporters: ['junit'],
+            reporter: { junit: { export: outFile } }
+        }, function (err) {
+            if (err) { return done(err); }
+
+            parseXml(fs.readFileSync(outFile), function (error, result) {
+                expect(error).to.not.be.ok;
+
+                var suite = _.get(result.testsuites, 'testsuite.0'),
+                    testcases = _.keyBy(suite.testcase, '$.name');
+
+                expect(suite.$).to.include({ tests: '2', failures: '0', errors: '0', skipped: '1' });
+                expect(testcases['passing test']).to.not.have.property('skipped');
+                expect(testcases['passing test']).to.not.have.property('failure');
+                expect(testcases['skipped test']).to.have.property('skipped');
+                expect(testcases['skipped test']).to.not.have.property('failure');
+
+                done();
+            });
+        });
+    });
+
     it('should correctly produce the JUnit report in a pre-existing directory', function (done) {
         newman.run({
             collection: 'test/fixtures/run/single-get-request.json',
