@@ -34,7 +34,16 @@ describe('run summary', function () {
     it('should have the relevant top-level data structures', function () {
         var summary = new Summary(new EventEmitter());
 
-        expect(_.keys(summary).sort()).to.eql(['collection', 'environment', 'globals', 'run'].sort());
+        expect(_.keys(summary).sort())
+            .to.eql(['collection', 'environment', 'globals', 'iterationData', 'run'].sort());
+    });
+
+    it('should expose the iteration data used for the run', function () {
+        var iterationData = [{ name: 'alice' }, { name: 'bob' }],
+            summary = new Summary(new EventEmitter(), { iterationData });
+
+        expect(summary.iterationData).to.equal(iterationData);
+        expect(summary.iterationData[1].name).to.equal('bob');
     });
 
     it('should have run related properties', function () {
