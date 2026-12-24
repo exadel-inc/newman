@@ -155,6 +155,9 @@ For more details on [Reporters](#reporters) and writing your own [External Repor
   Run requests within a particular folder/folders or specific requests in a collection. Multiple folders or requests can be specified by using
   --folder multiple times, like so: --folder f1 --folder f2 --folder r1 --folder r2.
 
+- `--preserve-folder-order`<br />
+  Run the folders or requests specified using `--folder` in the order they are given, instead of the order in the collection.
+
 
 - `--working-dir <path>`<br />
   Set the path of the working directory to use while reading files with relative paths. Default to current directory.
@@ -289,6 +292,7 @@ return of the `newman.run` function is a run instance, which emits run events th
 | options.iterationCount    | Specify the number of iterations to run on the collection. This is usually accompanied by providing a data file reference as `options.iterationData`.<br /><br />_Optional_<br />Type: `number`, Default value: `1` |
 | options.iterationData     | Path to the JSON or CSV file or URL to be used as data source when running multiple iterations on a collection.<br /><br />_Optional_<br />Type: `string` |
 | options.folder            | The name or ID of the folder/folders (ItemGroup) in the collection which would be run instead of the entire collection.<br /><br />_Optional_<br />Type: `string\|array` |
+| options.preserveFolderOrder | Run the folders/requests given in `options.folder` in the order specified, instead of the order in the collection.<br /><br />_Optional_<br />Type: `boolean`, Default value: `false` |
 | options.workingDir        | The path of the directory to be used as working directory.<br /><br />_Optional_<br />Type: `string`, Default value: `Current Directory` |
 | options.insecureFileRead  | Allow reading files outside of working directory.<br /><br />_Optional_<br />Type: `boolean`, Default value: `true` |
 | options.timeout           | Specify the time (in milliseconds) to wait for the entire collection run to complete execution.<br /><br />_Optional_<br />Type: `number`, Default value: `Infinity` |

@@ -59,6 +59,18 @@ describe('folder variants', function () {
         });
     });
 
+    it('should run the specified requests in the given order if preserveFolderOrder is set', function (done) {
+        newman.run({
+            collection: collection,
+            folder: ['R3', 'R1'],
+            preserveFolderOrder: true
+        }, function (err, summary) {
+            expect(err).to.be.null;
+            expect(summary.run.executions.map((e) => { return e.item.name; })).to.eql(['R3', 'R1']);
+            done();
+        });
+    });
+
     it('should skip the collection run in case any of the folder name is invalid', function (done) {
         newman.run({
             collection: collection,

@@ -305,6 +305,17 @@ describe('run module', function () {
                     done();
                 });
             });
+
+            it('should set preserveOrder if options.preserveFolderOrder is true', function (done) {
+                run({ collection: {}, folder: ['f2', 'f1'], preserveFolderOrder: true }, function (options) {
+                    expect(options).to.have.deep.property('entrypoint', {
+                        execute: ['f2', 'f1'],
+                        lookupStrategy: 'multipleIdOrName',
+                        preserveOrder: true
+                    });
+                    done();
+                });
+            });
         });
     });
 });
