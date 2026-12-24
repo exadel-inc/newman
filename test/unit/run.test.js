@@ -290,11 +290,21 @@ describe('run module', function () {
             });
 
             it('should use multipleIdOrName strategy if options.folder is passed as an array', function (done) {
-                run({ collection: {}, folder: ['f1', 'f2'] }, function (options) {
+                const collection = { item: [{ name: 'f1' }, { name: 'f2' }] };
+
+                run({ collection: collection, folder: ['f1', 'f2'] }, function (options) {
                     expect(options).to.have.deep.property('entrypoint', {
                         execute: ['f1', 'f2'],
                         lookupStrategy: 'multipleIdOrName'
                     });
+                    done();
+                });
+            });
+
+            it('should error naming the folder when one of multiple folders does not exist', function (done) {
+                run({ collection: { item: [{ name: 'f1' }] }, folder: ['f1', 'f2'] }, function (err) {
+                    expect(err).to.be.an('error');
+                    expect(err.message).to.equal('Unable to find a folder or request: "f2"');
                     done();
                 });
             });

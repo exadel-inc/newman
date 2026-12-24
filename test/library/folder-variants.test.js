@@ -66,7 +66,7 @@ describe('folder variants', function () {
         }, function (err) {
             expect(err).to.be.ok;
             expect(err.message)
-                .to.equal('runtime~extractRunnableItems: Invalid entrypoint');
+                .to.equal('Unable to find a folder or request: "R123"');
             done();
         });
     });
