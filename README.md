@@ -324,6 +324,7 @@ The `callback` parameter of the `newman.run` function receives two arguments: (1
 | summary.collection        | This object contains information about the collection being run, it's requests, and their associated pre-request scripts and tests.<br /><br />Type: `object` |
 | summary.environment       | An object with environment variables used for the current run, and the usage status for each of those variables.<br /><br />Type: `object` |
 | summary.globals           | This object holds details about the globals used within the collection run namespace.<br /><br />Type: `object` |
+| summary.iterationData     | The iteration data (from a JSON or CSV data file) used for the run, one object per iteration. Access a value with `summary.iterationData[iterationIndex].variableName`.<br /><br />Type: `array.<object>` |
 | summary.run               | A cumulative run summary object that provides information on .<br /><br />Type: `object` |
 | summary.run.stats         | An object which provides details about the total, failed, and pending counts for pre request scripts, tests, assertions, requests, and more.<br /><br />Type: `object` |
 | summary.run.failures      | An array of failure objects, with each element holding details, including the assertion that failed, and the request.<br /><br />Type: `array.<object>` |
