@@ -57,7 +57,8 @@ program
     .option('--ssl-client-cert <path>', 'Specify the path to a client certificate (PEM)')
     .option('--ssl-client-key <path>', 'Specify the path to a client certificate private key')
     .option('--ssl-client-passphrase <passphrase>', 'Specify the client certificate passphrase (for protected key)')
-    .option('--ssl-extra-ca-certs <path>', 'Specify additionally trusted CA certificates (PEM)')
+    .option('--ssl-extra-ca-certs <path>',
+        'Specify additionally trusted CA certificates (PEM). Can be specified multiple times', util.cast.memoize, [])
     .option('--cookie-jar <path>', 'Specify the path to a custom cookie jar (serialized tough-cookie JSON) ')
     .option('--export-cookie-jar <path>', 'Exports the cookie jar to a file after completing the run')
     .option('--verbose', 'Show detailed information of collection run and each request sent')

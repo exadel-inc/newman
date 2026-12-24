@@ -258,7 +258,8 @@ This option takes precedence over `--ssl-client-cert`, `--ssl-client-key` and `-
 When it is not wanted to use the `--insecure` option, additionally trusted CA certificates can be provided like this:
 
 - `--ssl-extra-ca-certs`<br/>
-The path to the file, that holds one or more trusted CA certificates in PEM format
+The path to the file, that holds one or more trusted CA certificates in PEM format. Can be specified multiple times to
+trust certificates from multiple files
 
 ### Configuring Proxy
 
@@ -306,7 +307,7 @@ return of the `newman.run` function is a run instance, which emits run events th
 | options.sslClientKey      | The path to the private client key file.<br /><br />_Optional_<br />Type: `string` |
 | options.sslClientPassphrase | The secret client key passphrase.<br /><br />_Optional_<br />Type: `string` |
 | options.sslClientCertList | The path to the client certificate configuration list file. This option takes precedence over `sslClientCert`, `sslClientKey` and `sslClientPassphrase`. When there is no match in this configuration list, `sslClientCert` is used as fallback.<br /><br />_Optional_<br />Type: `string\|array` |
-| options.sslExtraCaCerts   | The path to the file, that holds one or more trusted CA certificates in PEM format.<br /><br />_Optional_<br />Type: `string` |
+| options.sslExtraCaCerts   | The path to the file, or an array of paths to files, that hold one or more trusted CA certificates in PEM format.<br /><br />_Optional_<br />Type: `string\|string[]` |
 | options.requestAgents     | Specify the custom requesting agents to be used when performing HTTP and HTTPS requests respectively. Example: [Using Socks Proxy](#using-socks-proxy)<br /><br />_Optional_<br />Type: `object` |
 | options.cookieJar     | One can optionally pass a CookieJar file path as `string` to this property and that will be deserialized using [`tough-cookie`](https://github.com/salesforce/tough-cookie). This property also accepts a `tough-cookie` CookieJar instance.<br /><br />_Optional_<br />Type: `object\|string` |
 | options.newmanVersion     | The Newman version used for the collection run.<br /><br />_This will be set by Newman_ |

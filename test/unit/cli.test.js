@@ -52,6 +52,7 @@ describe('cli parser', function () {
                         globalVar: [],
                         envVar: [],
                         folder: [],
+                        sslExtraCaCerts: [],
                         insecureFileRead: true,
                         color: 'auto',
                         timeout: 0,
@@ -236,6 +237,7 @@ describe('cli parser', function () {
                 '--bail folder,failure ' +
                 '--global-var foo=bar --global-var alpha==beta= ' +
                 '--reporter-json-output ./omg.txt ' +
+                '--ssl-extra-ca-certs ca1.crt --ssl-extra-ca-certs ca2.crt ' +
                 '--reporter-use everything').split(' '), 'run', function (err, opts) {
                 expect(err).to.be.null;
 
@@ -269,6 +271,7 @@ describe('cli parser', function () {
                     'failure'
                 ]);
 
+                expect(opts.sslExtraCaCerts).to.eql(['ca1.crt', 'ca2.crt']);
                 expect(opts.color).to.equal('on');
 
                 expect(opts.reporters).to.contain('json');
