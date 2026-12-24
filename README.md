@@ -195,6 +195,9 @@ For more details on [Reporters](#reporters) and writing your own [External Repor
 - `--export-cookie-jar <path>`<br />
   The path to the file where Newman will output the final cookie jar file before completing a run. Uses `tough-cookie`'s serialize method.
 
+All `--export-*` options accept `/dev/stdout` as the path, which writes the exported JSON to standard output, e.g.
+`newman run collection.json -r json --export-environment /dev/stdout | jq`.
+
 - `--bail [optional modifiers]`<br />
   Specify whether or not to stop a collection run on encountering the first test script error.<br />
   Can optionally accept modifiers, currently include `folder` and `failure`.<br />
