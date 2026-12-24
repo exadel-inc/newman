@@ -151,6 +151,10 @@ For more details on [Reporters](#reporters) and writing your own [External Repor
 - `-n <number>`, `--iteration-count <number>`<br />
   Specifies the number of times the collection has to be run when used in conjunction with iteration data file.
 
+- `--iteration-start <number>`<br />
+  Specifies the row (1-based) of the iteration data file to start iterations from. Combine with `--iteration-count`
+  to run a range of rows.
+
 - `--folder <name>`<br />
   Run requests within a particular folder/folders or specific requests in a collection. Multiple folders or requests can be specified by using
   --folder multiple times, like so: --folder f1 --folder f2 --folder r1 --folder r2.
@@ -287,6 +291,7 @@ return of the `newman.run` function is a run instance, which emits run events th
 | options.globals           | Postman Global Variables can be optionally passed on to a collection run in form of path to a file or URL. It also accepts variables as an `object`.<br /><br />_Optional_<br />Type: `object\|string` |
 | options.globalVar         | One can optionally pass global environment variables as an array of key-value string object pairs. It will be used to read Postman Global Environment Variables as well as overwrite global environment variables from `options.globals`. <br /><br />_Optional_<br />Type: `array\|object` |
 | options.iterationCount    | Specify the number of iterations to run on the collection. This is usually accompanied by providing a data file reference as `options.iterationData`.<br /><br />_Optional_<br />Type: `number`, Default value: `1` |
+| options.iterationStart    | Specify the row (1-based) of `options.iterationData` to start iterations from. Earlier rows are skipped.<br /><br />_Optional_<br />Type: `number`, Default value: `1` |
 | options.iterationData     | Path to the JSON or CSV file or URL to be used as data source when running multiple iterations on a collection.<br /><br />_Optional_<br />Type: `string` |
 | options.folder            | The name or ID of the folder/folders (ItemGroup) in the collection which would be run instead of the entire collection.<br /><br />_Optional_<br />Type: `string\|array` |
 | options.workingDir        | The path of the directory to be used as working directory.<br /><br />_Optional_<br />Type: `string`, Default value: `Current Directory` |

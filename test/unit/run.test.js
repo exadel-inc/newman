@@ -274,6 +274,23 @@ describe('run module', function () {
             runtime.Runner.restore();
         });
 
+        describe('data', function () {
+            it('should skip iterationData rows before options.iterationStart', function (done) {
+                run({ collection: {}, iterationData: [{ a: 1 }, { a: 2 }, { a: 3 }], iterationStart: 3 },
+                    function (options) {
+                        expect(options).to.have.property('data').that.eql([{ a: 3 }]);
+                        done();
+                    });
+            });
+
+            it('should use all iterationData rows by default', function (done) {
+                run({ collection: {}, iterationData: [{ a: 1 }, { a: 2 }] }, function (options) {
+                    expect(options).to.have.property('data').that.eql([{ a: 1 }, { a: 2 }]);
+                    done();
+                });
+            });
+        });
+
         describe('entrypoint', function () {
             it('should be undefined by default', function (done) {
                 run({ collection: {} }, function (options) {
