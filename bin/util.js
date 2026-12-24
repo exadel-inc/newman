@@ -36,6 +36,17 @@ module.exports = {
         },
 
         /**
+         * Helper for collecting argument passed multiple times, keeping a single value as is.
+         *
+         * @param {String} val - The argument value.
+         * @param {String|String[]} [memo] - The value(s) collected so far.
+         * @returns {String|String[]}
+         */
+        memoizeOneOrMany: (val, memo) => {
+            return memo === undefined ? val : [].concat(memo, val);
+        },
+
+        /**
          * Helper for collecting argument passed multiple times as key=value.
          *
          * --global-var "foo=bar" --global-var "alpha=beta"

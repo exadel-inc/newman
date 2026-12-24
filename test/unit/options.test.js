@@ -61,6 +61,34 @@ describe('options', function () {
             });
         });
 
+        it('should merge multiple globals with later ones taking precedence', function (done) {
+            options({
+                globals: [
+                    './test/fixtures/run/spaces/simple-variables.json',
+                    { values: [{ key: 'var-2', value: 'override' }, { key: 'var-3', value: 'value-3' }] }
+                ]
+            }, function (err, result) {
+                expect(err).to.be.null;
+                expect(result.globals).to.be.an.instanceof(VariableScope);
+                expect(result.globals.toObject()).to.eql({
+                    'var-1': 'value-1',
+                    'var-2': 'override',
+                    'var-3': 'value-3'
+                });
+                done();
+            });
+        });
+
+        it('should fail when one of multiple globals cannot be loaded', function (done) {
+            options({
+                globals: ['./test/fixtures/run/spaces/simple-variables.json', './test/fixtures/run/missing.json']
+            }, function (err) {
+                expect(err).to.be.an('error');
+                expect(err.message).to.include('could not load globals');
+                done();
+            });
+        });
+
         it('should apply directly specified global variables to globals list', function (done) {
             options({
                 globalVar: [{ key: 'test', value: 'data' }]

@@ -21,7 +21,8 @@ program
     .description('Initiate a Postman Collection run from a given URL or path')
     .usage('<collection> [options]')
     .option('-e, --environment <path>', 'Specify a URL or path to a Postman Environment')
-    .option('-g, --globals <path>', 'Specify a URL or path to a file containing Postman Globals')
+    .option('-g, --globals <path>', 'Specify a URL or path to a file containing Postman Globals. ' +
+        'Can be specified multiple times, later files override earlier ones', util.cast.memoizeOneOrMany)
     .option('-r, --reporters [reporters]', 'Specify the reporters to use for this run', util.cast.csvParse, ['cli'])
     .option('-n, --iteration-count <n>', 'Define the number of iterations to run', util.cast.integer)
     .option('-d, --iteration-data <path>', 'Specify a data file to use for iterations (either JSON or CSV)')
