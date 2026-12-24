@@ -78,6 +78,15 @@ describe('cli parser', function () {
                 });
         });
 
+        it('should handle --skip option', function (done) {
+            cli('node newman.js run myCollection.json -d data.json --skip 1'.split(' '), 'run', function (err, opts) {
+                expect(err).to.be.null;
+                expect(opts.skip).to.equal(1);
+
+                done();
+            });
+        });
+
         it('should throw an error for invalid --iteration-count values', function (done) {
             cli('node newman.js run myCollection.json -n -3.14'.split(' '), 'run', function (err) {
                 expect(err).to.have.property('message', 'The value must be a positive integer.');
