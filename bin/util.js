@@ -80,6 +80,14 @@ module.exports = {
             }
 
             return value;
+        },
+
+        logResponsesOptions: (value) => {
+            if (!(/^(all|failed|none)$/).test(value)) {
+                throw new Error(`invalid value \`${value}\` for --log-responses. Expected: all|failed|none`);
+            }
+
+            return value;
         }
     },
 
