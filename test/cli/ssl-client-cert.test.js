@@ -93,6 +93,14 @@ describe('SSL Client certificates', function () {
         });
     });
 
+    it('should work correctly with multiple trusted CA certificate files provided', function (done) {
+        // eslint-disable-next-line max-len
+        exec('node ./bin/newman.js run test/fixtures/run/ssl-client-cert.json --ssl-client-cert test/fixtures/ssl/client.crt --ssl-client-key test/fixtures/ssl/client.key --ssl-client-passphrase password --ssl-extra-ca-certs test/fixtures/ssl/ca2.crt --ssl-extra-ca-certs test/fixtures/ssl/ca.crt', function (code) {
+            expect(code, 'should have exit code of 0').to.equal(0);
+            done();
+        });
+    });
+
     it('should work correctly with multiple client certificates', function (done) {
         // eslint-disable-next-line max-len
         exec('node ./bin/newman.js run test/fixtures/run/ssl-client-cert-list.json --verbose --ssl-client-cert-list ./test/fixtures/files/ssl-client-cert-config.json -k', function (code) {

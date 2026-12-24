@@ -306,5 +306,38 @@ describe('run module', function () {
                 });
             });
         });
+
+        describe('requester.extendedRootCA', function () {
+            it('should pass a single CA certificate path as is', function (done) {
+                run({ collection: {}, sslExtraCaCerts: ['test/fixtures/ssl/ca.crt'] }, function (options) {
+                    expect(options.requester).to.have.property('extendedRootCA', 'test/fixtures/ssl/ca.crt');
+                    done();
+                });
+            });
+
+            it('should combine multiple CA certificate files', function (done) {
+                const files = ['test/fixtures/ssl/ca.crt', 'test/fixtures/ssl/ca2.crt'];
+
+                run({ collection: {}, sslExtraCaCerts: files }, function (options) {
+                    options.fileResolver.readFile(options.requester.extendedRootCA, function (err, certs) {
+                        expect(err).to.be.null;
+                        expect(String(certs)).to.equal(files.map((file) => {
+                            return require('fs').readFileSync(file, 'utf8');
+                        }).join('\n'));
+                        done();
+                    });
+                });
+            });
+
+            it('should forward errors while reading multiple CA certificate files', function (done) {
+                run({ collection: {}, sslExtraCaCerts: ['test/fixtures/ssl/ca.crt', 'missing.crt'] },
+                    function (options) {
+                        options.fileResolver.readFile(options.requester.extendedRootCA, function (err) {
+                            expect(err).to.have.property('code', 'ENOENT');
+                            done();
+                        });
+                    });
+            });
+        });
     });
 });
