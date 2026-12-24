@@ -102,6 +102,18 @@ describe('cli parser', function () {
             });
         });
 
+        describe('--globals', function () {
+            it('should collect multiple --globals values in order', function (done) {
+                cli('node newman.js run myCollection.json -g first.json --globals second.json'.split(' '), 'run',
+                    function (err, opts) {
+                        expect(err).to.be.null;
+                        expect(opts.globals).to.eql(['first.json', 'second.json']);
+
+                        done();
+                    });
+            });
+        });
+
         describe('--color', function () {
             it('should have color `auto` by default', function (done) {
                 cli('node newman.js run myCollection.json'.split(' '), 'run',
