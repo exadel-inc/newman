@@ -23,6 +23,17 @@ describe('options', function () {
             });
         });
 
+        it('should unwrap collection JSON passed as an object under the collection key', function (done) {
+            var collection = require('../../test/fixtures/run/spaces/single-get-request.json');
+
+            options({ collection: { collection } }, function (err, result) {
+                expect(err).to.be.null;
+                expect(result.collection.items.count()).to.equal(collection.item.length);
+                expect(result.collection.name).to.equal(collection.info.name);
+                done();
+            });
+        });
+
         it('should be handled correctly for environments', function (done) {
             var environment = require('../../test/fixtures/run/spaces/simple-variables.json');
 
