@@ -228,6 +228,33 @@ describe('run summary', function () {
                 expect(executions[1].cursor).to.eql({ ref: '2', iteration: 1 });
             });
 
+            it('should not add requests sent via pm.sendRequest to the executions array', function () {
+                var executions = summary.run.executions,
+                    item = collection.items.one('i1'),
+                    cursor = { ref: '1', iteration: 0 };
+
+                emitter.emit('beforeItem', null, { item, cursor });
+                emitter.emit('request', null, {
+                    item: new sdk.Item({ request: 'http://localhost/pre' }),
+                    request: { url: 'http://localhost/pre' },
+                    cursor: cursor
+                });
+                emitter.emit('request', null, {
+                    item: item,
+                    request: { url: 'http://localhost/1' },
+                    cursor: cursor
+                });
+                emitter.emit('request', null, {
+                    item: new sdk.Item({ request: 'http://localhost/test' }),
+                    request: { url: 'http://localhost/test' },
+                    cursor: cursor
+                });
+
+                expect(executions, 'should have 1 execution').to.have.lengthOf(1);
+                expect(executions[0].request).to.eql({ url: 'http://localhost/1' });
+                expect(executions[0].id).to.equal(item.id);
+            });
+
             it('should store request and response', function () {
                 var executions = summary.run.executions,
                     item = collection.items.one('i1');
