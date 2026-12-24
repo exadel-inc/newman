@@ -134,6 +134,10 @@ describe('JUnit reporter', function () {
                     expect(suite.$).to.have.property('failures', '1');
                     expect(suite.$).to.have.property('errors', '1');
 
+                    // root count must match the assertions counted by the suites
+                    expect(result.testsuites.$).to.have.property('tests', String(_.sumBy(result.testsuites.testsuite,
+                        (testsuite) => { return Number(testsuite.$.tests); })));
+
                     testcase = suite.testcase[0];
                     expect(testcase).to.not.be.empty;
 
