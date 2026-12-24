@@ -41,6 +41,7 @@ program
     .option('--bail [modifiers]',
         'Specify whether or not to gracefully stop a collection run on encountering an error' +
         ' and whether to end the run with an error based on the optional modifier', util.cast.csvParse)
+    .option('--random-order', 'Runs the requests of the collection and its folders in random order')
     .option('--ignore-redirects', 'Prevents Newman from automatically following 3XX redirect responses')
     .option('-x , --suppress-exit-code', 'Specify whether or not to override the default exit code for the current run')
     .option('--silent', 'Prevents Newman from showing output to CLI')

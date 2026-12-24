@@ -164,6 +164,7 @@ describe('cli parser', function () {
                 '--timeout-request 5000 ' +
                 '--timeout-script 5000 ' +
                 '--ignore-redirects ' +
+                '--random-order ' +
                 '--bail ' +
                 '--suppress-exit-code ' +
                 '-k ' +
@@ -188,6 +189,7 @@ describe('cli parser', function () {
                 expect(opts.timeoutRequest, 'should have timeoutRequest of 5000').to.equal(5000);
                 expect(opts.timeoutScript, 'should have timeoutScript of 5000').to.equal(5000);
                 expect(opts.ignoreRedirects, 'should have ignoreRedirects to be true').to.equal(true);
+                expect(opts.randomOrder, 'should have randomOrder to be true').to.equal(true);
                 expect(opts.insecure, 'shoudl have insecure to be true').to.equal(true);
 
                 expect(opts.color).to.equal('off');

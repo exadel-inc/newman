@@ -274,6 +274,40 @@ describe('run module', function () {
             runtime.Runner.restore();
         });
 
+        describe('randomOrder', function () {
+            const items = [
+                    { name: 'r1', request: 'https://postman-echo.com/get' },
+                    { name: 'f1', item: [{ name: 'r2', request: 'https://postman-echo.com/get' },
+                        { name: 'r3', request: 'https://postman-echo.com/get' }] }
+                ],
+                names = (group) => { return group.items.map((item) => { return item.name; }); };
+
+            it('should keep the order of items by default', function (done) {
+                const runStub = sinon.stub(runtime.Runner.prototype, 'run').callsFake((collection) => {
+                    runStub.restore();
+                    expect(names(collection)).to.eql(['r1', 'f1']);
+                    expect(names(collection.oneDeep('f1'))).to.eql(['r2', 'r3']);
+                    done();
+                });
+
+                run({ collection: { item: items } });
+            });
+
+            it('should shuffle items of the collection and its folders', function (done) {
+                const shuffle = sinon.stub(_, 'shuffle').callsFake((list) => { return list.slice().reverse(); }),
+                    runStub = sinon.stub(runtime.Runner.prototype, 'run').callsFake((collection) => {
+                        runStub.restore();
+                        shuffle.restore();
+                        expect(names(collection)).to.eql(['f1', 'r1']);
+                        expect(names(collection.oneDeep('f1'))).to.eql(['r3', 'r2']);
+                        expect(collection.oneDeep('r3').parent()).to.equal(collection.oneDeep('f1'));
+                        done();
+                    });
+
+                run({ collection: { item: items }, randomOrder: true });
+            });
+        });
+
         describe('entrypoint', function () {
             it('should be undefined by default', function (done) {
                 run({ collection: {} }, function (options) {
