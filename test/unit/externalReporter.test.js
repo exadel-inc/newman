@@ -23,4 +23,30 @@ describe('External reporter', function () {
             done();
         });
     });
+
+    it('does not log the load error when not verbose', function (done) {
+        newman.run({
+            collection: 'test/fixtures/run/single-get-request.json',
+            reporters: ['unknownreporter']
+        }, function (err) {
+            expect(err).to.be.null;
+            expect(console.warn.calledWithMatch(sinon.match.instanceOf(Error))).to.be.false;
+
+            done();
+        });
+    });
+
+    it('logs the load error in verbose mode', function (done) {
+        newman.run({
+            collection: 'test/fixtures/run/single-get-request.json',
+            reporters: ['unknownreporter'],
+            verbose: true
+        }, function (err) {
+            expect(err).to.be.null;
+            expect(console.warn.calledWithMatch(sinon.match.instanceOf(Error)
+                .and(sinon.match.has('code', 'MODULE_NOT_FOUND')))).to.be.true;
+
+            done();
+        });
+    });
 });
