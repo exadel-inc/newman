@@ -189,6 +189,9 @@ For more details on [Reporters](#reporters) and writing your own [External Repor
 - `--delay-request`<br />
   Specify the extent of delay between requests (milliseconds).
 
+- `--random-order`<br />
+  Runs the requests of the collection, and of every folder in it, in random order.
+
 - `--cookie-jar <path>`<br />
   Specify the file path for a JSON Cookie Jar. Uses [`tough-cookie`](https://github.com/salesforce/tough-cookie) to deserialize the file.
 
@@ -295,6 +298,7 @@ return of the `newman.run` function is a run instance, which emits run events th
 | options.timeoutRequest    | Specify the time (in milliseconds) to wait for requests to return a response.<br /><br />_Optional_<br />Type: `number`, Default value: `Infinity` |
 | options.timeoutScript     | Specify the time (in milliseconds) to wait for scripts to return a response.<br /><br />_Optional_<br />Type: `number`, Default value: `Infinity` |
 | options.delayRequest      | Specify the time (in milliseconds) to wait for between subsequent requests.<br /><br />_Optional_<br />Type: `number`, Default value: `0` |
+| options.randomOrder       | Runs the requests of the collection, and of every folder in it, in random order.<br /><br />_Optional_<br />Type: `boolean`, Default value: `false` |
 | options.ignoreRedirects   | This specifies whether newman would automatically follow 3xx responses from servers.<br /><br />_Optional_<br />Type: `boolean`, Default value: `false` |
 | options.insecure          | Disables SSL verification checks and allows self-signed SSL certificates.<br /><br />_Optional_<br />Type: `boolean`, Default value: `false` |
 | options.bail              | A switch to specify whether or not to gracefully stop a collection run (after completing the current test script) on encountering the first error. Takes additional modifiers as arguments to specify whether to end the run with an error for invalid name or path.<br /><br/>Available modifiers: `folder` and `failure`.<br />eg. `bail : ['folder']`<br /><br />_Optional_<br />Type: `boolean\|object`, Default value: `false` |
