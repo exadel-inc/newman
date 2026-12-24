@@ -78,6 +78,22 @@ describe('cli parser', function () {
                 });
         });
 
+        it('should handle --iteration-start', function (done) {
+            cli('node newman.js run myCollection.json -d data.csv --iteration-start 3'.split(' '), 'run',
+                function (err, opts) {
+                    expect(err).to.be.null;
+                    expect(opts.iterationStart).to.equal(3);
+                    done();
+                });
+        });
+
+        it('should throw an error for invalid --iteration-start values', function (done) {
+            cli('node newman.js run myCollection.json --iteration-start 0'.split(' '), 'run', function (err) {
+                expect(err).to.have.property('message', 'The value must be a positive integer.');
+                done();
+            });
+        });
+
         it('should throw an error for invalid --iteration-count values', function (done) {
             cli('node newman.js run myCollection.json -n -3.14'.split(' '), 'run', function (err) {
                 expect(err).to.have.property('message', 'The value must be a positive integer.');
