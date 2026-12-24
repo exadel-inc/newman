@@ -303,5 +303,16 @@ describe('cli parser', function () {
                     done();
                 });
         });
+
+        it('should disable body truncation if --reporter-cli-no-truncate is set', function (done) {
+            cli('node newman.js run myCollection.json --verbose --reporter-cli-no-truncate'.split(' '), 'run',
+                function (err, opts) {
+                    expect(err).to.be.null;
+                    expect(opts.verbose).to.equal(true);
+                    expect(opts.reporter.cli.noTruncate, 'should have noTruncate to be true').to.equal(true);
+
+                    done();
+                });
+        });
     });
 });
