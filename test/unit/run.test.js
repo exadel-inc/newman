@@ -274,6 +274,22 @@ describe('run module', function () {
             runtime.Runner.restore();
         });
 
+        describe('data', function () {
+            it('should skip the specified number of iterations from iterationData', function (done) {
+                run({ collection: {}, iterationData: [{ a: 1 }, { a: 2 }, { a: 3 }], skip: 2 }, function (options) {
+                    expect(options).to.have.deep.property('data', [{ a: 3 }]);
+                    done();
+                });
+            });
+
+            it('should pass iterationData unchanged when skip is not specified', function (done) {
+                run({ collection: {}, iterationData: [{ a: 1 }, { a: 2 }] }, function (options) {
+                    expect(options).to.have.deep.property('data', [{ a: 1 }, { a: 2 }]);
+                    done();
+                });
+            });
+        });
+
         describe('entrypoint', function () {
             it('should be undefined by default', function (done) {
                 run({ collection: {} }, function (options) {
