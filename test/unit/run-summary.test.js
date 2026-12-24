@@ -111,6 +111,16 @@ describe('run summary', function () {
                 });
             });
         });
+
+        it('should count skipped assertions', function () {
+            var emitter = new EventEmitter(),
+                summary = new Summary(emitter);
+
+            emitter.emit('assertion', null, { assertion: 'passed' });
+            emitter.emit('assertion', null, { assertion: 'skipped', skipped: true });
+
+            expect(summary.run.stats.assertions).to.eql({ total: 2, pending: 0, failed: 0, skipped: 1 });
+        });
     });
 
     describe('failure logging', function () {
