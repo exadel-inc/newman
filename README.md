@@ -452,6 +452,7 @@ such a scenario.
 
 | `--reporter-cli-show-timestamps` | This prints the local time for each request made. |
 | `--reporter-cli-no-summary`     | The statistical summary table is not shown. |
+| `--reporter-cli-summary-exclude <rows>` | Comma separated rows to hide from the summary table: `iterations`, `requests`, `test-scripts`, `prerequest-scripts`, `assertions`. |
 | `--reporter-cli-no-failures`    | This prevents the run failures from being separately printed. |
 | `--reporter-cli-no-assertions`  | This turns off the output for request-wise assertions as they happen. |
 | `--reporter-cli-no-success-assertions`  | This turns off the output for successful assertions as they happen. |
