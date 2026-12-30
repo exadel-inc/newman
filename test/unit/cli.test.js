@@ -140,6 +140,26 @@ describe('cli parser', function () {
             });
         });
 
+        describe('--log-responses', function () {
+            it('should accept `--log-responses failed`', function (done) {
+                cli('node newman.js run myCollection.json --log-responses failed'.split(' '), 'run',
+                    function (err, opts) {
+                        expect(err).to.be.null;
+                        expect(opts.logResponses).to.equal('failed');
+                        done();
+                    });
+            });
+
+            it('should throw an error for invalid --log-responses values', function (done) {
+                cli('node newman.js run myCollection.json --log-responses some'.split(' '), 'run', function (err) {
+                    expect(err).to.have.property('message',
+                        'invalid value `some` for --log-responses. Expected: all|failed|none');
+
+                    done();
+                });
+            });
+        });
+
         it('should load all arguments (except reporters)', function (done) {
             cli(('node newman.js run ' +
                 'myCollection.json ' +
