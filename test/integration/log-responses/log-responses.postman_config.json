@@ -1,0 +1,6 @@
+{
+  "run": {
+    "reporters": "cli",
+    "logResponses": "failed"
+  }
+}

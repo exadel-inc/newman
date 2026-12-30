@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "log-responses",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [{
+    "name": "logged only on failure",
+    "event": [{
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('response is received', function () {",
+          "    pm.expect(pm.response.text()).to.contain('GET / HTTP/1.1');",
+          "});"
+        ]
+      }
+    }],
+    "request": {
+      "url": "http://localhost:4041/",
+      "method": "GET"
+    }
+  }]
+}
