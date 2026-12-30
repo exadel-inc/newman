@@ -1,0 +1,53 @@
+{
+	"info": {
+		"name": "cli-only-failures",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "folder",
+			"item": [
+				{
+					"name": "first",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"echoes the request\", function () {",
+									"    pm.expect(pm.response.text()).to.contain('GET / HTTP/1.1');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"url": "localhost:4041"
+					}
+				},
+				{
+					"name": "second",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"echoes the request\", function () {",
+									"    pm.expect(pm.response.text()).to.contain('GET / HTTP/1.1');",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"url": "localhost:4041"
+					}
+				}
+			]
+		}
+	]
+}
