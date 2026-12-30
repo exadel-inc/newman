@@ -1,0 +1,11 @@
+{
+  "run": {
+    "reporters": ["cli"],
+    "reporter": {
+      "cli": {
+        "onlyFailures": true,
+        "noSummary": true
+      }
+    }
+  }
+}
